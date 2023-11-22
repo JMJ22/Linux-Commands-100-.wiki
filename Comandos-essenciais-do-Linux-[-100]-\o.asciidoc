@@ -18,7 +18,7 @@
 •	lsof: Mostra quais arquivos são abertos por qual processo. • du -h --max- profundidade=1: Mostra o tamanho de cada diretório. Usar
 --max-profundidade=1 para limitar a saída ao diretório atual e seu filhos imediatos.
 •	fdisk: comando de manipulação de partição de disco.
- 
+
 2.	Operações de diretório:
 •	mkdir directoryname: Cria um novo diretório no presente diretório de trabalho
 •	rmdir directoryname: exclui um diretório
@@ -160,4 +160,4 @@ sistemas de arquivos.
 
 13.	Outros:
 •	yes > /dev/null &: Use este comando para levar um sistema ao seu limite. • :(){ :|:& };:: Uma bomba bifurcada – manuseie com cuidado. Não execute esse comando em um sistema de produção.
-Lembre-se, você sempre pode usar o comando man (por exemplo , man ls) para obter mais informações sobre cada comando.
+Lembre-se, você sempre pode usar o comando man (por exemplo , man ls) para obter mais informações sobre cada comando.* * 
