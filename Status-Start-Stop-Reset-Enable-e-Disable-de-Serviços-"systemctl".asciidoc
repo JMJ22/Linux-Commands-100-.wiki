@@ -1,0 +1,6 @@
+systemctl status <nome do serviço>
+systemctl start <nome do serviço>
+systemctl stop <nome do serviço>
+systemctl reset <nome do serviço>
+systemctl disable <nome do serviço>
+systemctl status <nome do serviço>
