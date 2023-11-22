@@ -1,0 +1,20 @@
+1-) FS de maior consumo
+* df | awk '{print $(NF-1), $NF}' | sort -n -r | head -n 10
+
+2-) Verificar possíveis arquivos deletados presos no SO (talvez precise ajustar sort e tail)
+* lsof | grep deleted | sort -n -k 8 | tail -n 10
+
+2a) Caso tenha arquivos deletados que apontem para o FS de maior consumo
+kill -9 <PID>
+Caso não siga o próximo passo para encontrar o ofensor
+
+3-) Dentro do FS de maior consumo execute para listar os arquivos do menor para o maior:
+* du -ks * | sort -n
+
+Caso exista dificuldade de listar os arquivos do menor para o maior com o comando anterior execute para ver os 100 primeiros arquivos:
+ll | head -n 100
+
+Fim
+
+Uma alternativa para análise no FS /
+find . -xdev  -size +10240k (podendo alterar 10240 para 1024 ou 102400)
