@@ -1,0 +1,14 @@
+Diagnóstico dos FS para verificar alto consumo de inodes:
+* df -ih
+
+Execute:
+for i in `find . -type d `; do echo `ls -a $i | wc -l` $i; done | sort -rn | head
+
+Uma outra alternativa:
+find /caminho/do/diretório -type f -printf "%i %k KB %p\n" | sort -nr
+
+Entre no diretório em questão:
+ls -lah | head -n 100
+
+Para limpar:
+find . -mtime +3 -delete
