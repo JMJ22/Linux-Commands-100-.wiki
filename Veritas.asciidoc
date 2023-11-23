@@ -1,0 +1,19 @@
+Para verificar o status e servidores
+hastatus -sum
+
+Para verificar o status do serviço
+service vxfen status
+
+
+Para casos de recursos off do veritas
+Verifique se o recurso em questão está com o seguinte status:
+OFFLINE|FAULTED (Detalhe imptt, nenhum recurso pode estar em falha Failure)
+
+Esse comando é imptt para atualizar o recurso (refresh)
+hagrp -clear <nomedorecurso>
+
+Para iniciar um recurso
+hagrp -online <group> -sys <hostname>
+
+Caso precise tirar do freezing
+hagrp -unfreeze <group> -persistent
