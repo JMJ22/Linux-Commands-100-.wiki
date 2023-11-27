@@ -30,3 +30,22 @@ find /caminho/do/diretório -mtime +100 -exec rm {} \;
 Para consultar se tem banco de dados
 ps -ef | grep pmon | grep -v grep
 
+Para enviar um arquivo para outra máquina
+scp /caminho/do/arquivo/nomedoarquivo root@SERVIDORDEDESTINO://caminhodesejado
+
+Habilite a permissão de execução de scripts:
+chmod +x "NOMEDOSCRIPT"
+
+Para executar:
+./NOMEDOSCRIPT
+
+Para copiar arquivos de outros servidores
+Se for um arquivo use esse:
+scp root@NOMEDOSERVIDORONDEOARQUIVOESTA:/DIRETORIOONDEOARQUIVOESTA/NOMEDOARQUIVO .
+
+Se for um diretório (pasta) use esse
+scp -r root@NOMEDOSERVIDORONDEOARQUIVOESTA:/DIRETORIOONDEOARQUIVOESTA/NOMEDOARQUIVO .
+
+Para reiniciar a memória
+sudo swapoff -av ; swapon -av
+
