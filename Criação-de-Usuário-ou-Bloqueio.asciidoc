@@ -22,3 +22,14 @@ nameuser ALL=(ALL) NOPASSWD: ALL
 Ou
 username ALL=(ALL) ALL
 sai salvando
+
+===========================================================================
+
+passwd -l "usuario"
+
+Para máquina AIX IBM
+Bloqueio
+chuser account_status user
+
+Consultar o usuário bloqueado
+lsuser -a account_locked user
