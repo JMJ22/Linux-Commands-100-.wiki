@@ -1,0 +1,24 @@
+useradd -c "comentario geralmente Numero da Solicitação" nameuser
+
+Depois de criar o usuário deve ser configurada uma senha pra ele:
+passwd nameuser
+
+Para saber a qual grupo um usuário pertence
+groups nameuser
+
+Adicionar usuário ao grupo:
+gpasswd -a NOMEDOUSUARIO nameuser
+
+Adicionar usuário ao grupo mantendo o grupo ao qual ele já pertence:
+usermod -a -G grupo nameuser
+
+Adicionar usuário ao grupo sem alterar o proprietário:
+usermod -aG GRUPO nameuser
+
+Permissão sudo
+vi /etc/sudoers vai no final e inclua a linha
+
+nameuser ALL=(ALL) NOPASSWD: ALL
+Ou
+username ALL=(ALL) ALL
+sai salvando
