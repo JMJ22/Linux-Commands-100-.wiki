@@ -1,0 +1,32 @@
+echo "Serviços em Execução" ; service --status-all | grep running
+
+echo "Serviços  Parados" ; service --status-all | grep stopped
+
+Erros no Kernel:
+dmesg | grep -i "erro" | grep "Jul 27"
+
+
+Optimus Prime - (Copia para um novo diretório, zipa o novo arquivo, e limpa o arquivo original)
+cp -p CAMINHO_DO_ARQUIVO/NOME_DO_ARQUIVO /DESTINO_DO_ARQUIVO && gzip -9 /DESTINO_DO_ARQUIVO/NOME_DO_ARQUIVOI && > /CAMINHO_DE_ORIGEM_DO_ARQUIVO/NOME_DO_ARQUIVO &
+
+Compact Master - (Compacta)
+find . -name "NOMEDOARQUIVO*" -mtime +365 -exec gzip {} \;
+
+Para consultar se existe usuários em diversas máquinas
+for i in `cat list`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "grep -i nameuser /etc/sudoers";done
+
+Versões do SO RHEL
+cat /etc/redhat-release
+
+ou
+uname -a
+
+Para ver todos os programas que estão rodando na máquina:
+ps -aux
+
+Superdelete:
+find /caminho/do/diretório -mtime +100 -exec rm {} \;
+
+Para consultar se tem banco de dados
+ps -ef | grep pmon | grep -v grep
+
