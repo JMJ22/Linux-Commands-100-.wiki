@@ -4,6 +4,11 @@ hastatus -sum
 Para verificar o status do serviço
 service vxfen status
 
+Parar na máquina
+hastop -local
+
+Parar geral
+hastop -al
 
 Para casos de recursos off do veritas
 Verifique se o recurso em questão está com o seguinte status:
