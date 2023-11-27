@@ -1,0 +1,46 @@
+1- FORMATAR O DISCO
+fdisk /dev/sd* (disco novo)
+n 
+(nova partição)
+p 
+(primaria)
+1-4 
+(numero da unidade)
+p
+(verifica se foi criado)
+t
+(altera tipo de partição)
+8e
+(formata em LVM )
+p 
+(Verifica alterações)
+w 
+(salva e sai)
+partprobe ( atualiza partições de disco no kernel)
+lsblk 
+(Verifica se os discos foram criados, exemplo "/dev/sd*1)
+
+2- CRIAR PV
+pvcreate ( para criar os physical volumes)
+ex: # pvcreate /dev/sdc1
+   Physical volume "/dev/sdc1" successfully created.
+  
+pvdisplay ( para verificar os PVs criados)
+
+3- LVS E VGS
+
+executar o comando lvs e depois pvs para verificar onde irá acrescentar o disco
+
+4- EXTENDER DISCO
+
+Execute: vgextend "nome do volume group" "/dev/disco novo" (extender o volume do disco)
+vgdisplay "nome do volume group"   (verifica a quantidade de PE em Free PE / Size)
+Execute: lvextend -l +255 /dev/volumegroup/logicalvolume -rt ( t para testar a implementação)
+lvextend -L +300G /dev/volumegroup/logicalvolume -rt
+(Caso queira extender por GB)
+
+exemplo: vgextend Aprendiz /dev/sdc1
+vgdisplay Aprendiz
+lvextend -l +255 /dev/aprendiz/aluno -r 
+ 
+pronto e finalizado.
