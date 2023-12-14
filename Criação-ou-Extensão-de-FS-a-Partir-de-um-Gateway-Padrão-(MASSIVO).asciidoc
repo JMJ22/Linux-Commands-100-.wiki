@@ -1,49 +1,39 @@
-Validações:
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "lsblk"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "od -cN 4096 /dev/sdc | wc -l"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "blkid /dev/mapper/rootvg-lv_nome_do_filesystem"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "df -h /nome_do_filesystem/ ;  lsblk | grep sdc ; cat /etc/fstab | grep /dev/mapper/rootvg-lv_nome_do_filesystem ; blkid /dev/mapper/rootvg-lv_nome_do_filesystem"; done
+Exemplo do arquivo no fstab:
+/dev/mapper/controlmvg-lv_opt_controlm /opt/controlm xfs defaults 0 0
 
-Ação de extenção:
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "echo -e 'o\nn\np\n1\n\n\nt\n8e\nw' | fdisk /dev/sdc"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "vgs"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "pvs"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "pvcreate /dev/sdc1"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "vgextend rootvg /dev/sdc1"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "vgs"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "lvextend -L +200G /dev/mapper/rootvg-lv_nome_do_filesystem -rt"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "lvextend -L +200G /dev/mapper/rootvg-lv_nome_do_filesystem -r"; done
+Mudar o final sempre para 0 0 por padrão, para a máquina não demorar no reboot)
+
+=====================================================================================
 
 Ação de criação do FS
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "echo -e "o\nn\np\n1\n\n\nt\n8e\nw" | fdisk /dev/sdd"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "vgs"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "pvs"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "pvcreate /dev/sdd1"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "vgextend rootvg /dev/sdd1"; done
-for i in `cat ips.txt`; do echo -e "\n=======================\n\n $i \n "; ssh -q -o ConnectTimeout=2 root@$i "vgs"; done
 
-lvs
-para identificar
+mkdir /opt/controlm
+od -cN 4096 /dev/sdc | wc -l
+echo -e "o\nn\np\n1\n\n\nt\n8e\nw" | fdisk /dev/sdc
 
-lvcreate -L tamanho(M/G/T) nome_do_vg -n nome_do_lv
-Quando esse não funcionar usar o 100%FREE (abaixo)
 
-lvcreate -l 100%FREE nome_do_vg -n nome_do_lv
-
-BÔNUS Tirado do History de um caso de sucesso em criação passo a passo caso haja dúvidas:
-mkdir /nome_do_filesystem
-od -cN 4096 /dev/sdd | wc -l
-echo -e "o\nn\np\n1\n\n\nt\n8e\nw" | fdisk /dev/sdd
-pvcreate /dev/sdd1
+partprobe /dev/sdc
+pvcreate /dev/sdc1
 pvs
-vgcreate nome_do_filesystem_vg /dev/sdd1
-pvs
+
+vgcreate controlmvg /dev/sdc1
 vgs
-lvcreate -L 200G nome_do_filesystem_vg -n lv_nome_do_filesystem
-lvcreate -l 100%FREE nome_do_filesystem_vg -n lv_nome_do_filesystem
-mkfs.xfs /dev/mapper/nome_do_filesystem_vg-lv_nome_do_filesystem
+
+lvcreate -L 200G controlmvg -n lv_opt_controlm (L especifica o tamanho)
+lvcreate -l 100%FREE controlmvg -n lv_opt_controlm (l especifica expressões) 
 lvs
+
+mkfs.xfs /dev/mapper/controlmvg-lv_opt_controlm
+
 cat /etc/fstab
 vi /etc/fstab
-mount /nome_do_filesystem
+
+Atenção para adicionar as inrofmações na última linha do fstab:
+echo "#CTASK0132872" | tee -a /etc/fstab
+
+mount /opt/controlm
 df -h
+
+====================================================================================
+PV = Partition volume
+Primeira camada a nível de hardware, a partir dele criado eu posso adiciona-lo a um vg (Volume group). LV (Linux Volume) última camada.
